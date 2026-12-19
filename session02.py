@@ -8,8 +8,8 @@ print(f'evens is {evens} , morabae fard is : {morabae_fard}')
 
 names = ["Ali","sara",'reza']
 scores = [17,9,14]
-dict_copmp = {name : score for name,score in zip(names,scores) if score >=10}
-print(dict_copmp)
+passed = {name : score for name,score in zip(names,scores) if score >=10}
+print(passed)
 
 #Tamrin3
 s = input('Ye Chizi Bnvis : ').split()
