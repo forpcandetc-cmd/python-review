@@ -4,13 +4,13 @@ from collections import defaultdict
 
 words = ["apple", "avocado", "banana", "berry", "cherry", "apricot"]
 
-groups = defaultdict(list)
+def group_by_first_letter(words):
+    groups = defaultdict(list)
+    for word in words:
+        groups[word[0]].append(word)
+    return dict(groups)
 
-for word in words:
-    groups[word[0]].append(word)
-
-print(dict(groups))
-
+print(group_by_first_letter(words))
 
 # words = ["apple", "avocado", "banana", "berry", "cherry", "apricot"]
 
