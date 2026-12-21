@@ -5,7 +5,7 @@ with open("scores_session05.csv", "r") as file:
     reader = csv.DictReader(file)
 
     scores = []
-    top_score = ""
+    top_score = 0
 
     for row in reader:
         name = row["name"]
@@ -13,7 +13,7 @@ with open("scores_session05.csv", "r") as file:
 
         scores.append(score)
 
-        if score > (int(top_score) if top_score else 0):
+        if score > top_score:
             top_score = score
             first_name = name
 
