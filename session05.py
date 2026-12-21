@@ -1,16 +1,27 @@
 #Tamrin1 
 
 import csv
-with open("scores_session05.csv", encoding="utf-8") as f:
-    readers = csv.DictReader(f)
-    sum = 0
-    gam = 0
-    for reader in readers:
-        num = reader['score']
-        sum += int(num)
-        gam +=1
-    avg = sum / gam
-    print(avg)
+with open("scores_session05.csv", "r") as file:
+    reader = csv.DictReader(file)
+
+    scores = []
+    top_score = ""
+
+    for row in reader:
+        name = row["name"]
+        score = int(row["score"])
+
+        scores.append(score)
+
+        if score > (int(top_score) if top_score else 0):
+            top_score = score
+            first_name = name
+
+average = sum(scores) / len(scores)
+
+print("Average:", average)
+print("Top Student:", first_name)
+
 
 
 #Tamrin2
@@ -26,7 +37,7 @@ with open("errors_session05.log", "w") as file:
             total += number
 
         except ValueError:
-            file.write(value + "\n")
+            file.write(repr(value) + "\n")
 
 print("Total:", total)
 
