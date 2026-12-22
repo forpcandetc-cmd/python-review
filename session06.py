@@ -6,24 +6,26 @@ class BankAccount:
         self.balance = balance
 
     def deposit(self, amount):
-        self.balance += amount
-        return f"Your Balance is {self.balance} Now" 
-
+        if amount > 0 :
+            self.balance += amount
+            return f"Your Balance is {self.balance} Now" 
+        return "Amount Bayad Mosbat Bashe"
     def withdraw(self, amount):
-        if self.balance >= amount:
+        if 0 < amount <= self.balance:
             self.balance -= amount
             print(f"Your Balance is {self.balance} Now")
             return True
-        else:
-            return False
+        return False
     def __str__(self):
         return f"Your name is {self.owner} and Your Balance is {self.balance}"
 
 ali = BankAccount('ali',1000)
 print(ali.deposit(500))
+print(ali.deposit(-500))
 print(ali.withdraw(1000))
 print(ali.withdraw(500))
 print(ali.withdraw(1000))
+print(ali)
         
 #Tamrin 2
 
@@ -33,7 +35,7 @@ class Employee :
         self.salary = salary
 
     def annual_salary(self):
-        return f"Your Annual Salary is {self.salary * 12}"
+        return self.salary * 12
 
 class Manager(Employee):
     def __init__(self, name, salary,bonus):
