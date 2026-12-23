@@ -5,7 +5,7 @@ def timer(func):
     @wraps(func)
     def wrapper(*args,**kwargs):
         start = time.time()
-        result = func()
+        result = func(*args,**kwargs)
         end = time.time()
         print(f"Execution time: {end - start:.6f} seconds")
         return result
@@ -38,5 +38,5 @@ for line in read_lines(path):
 
 # Tamrin 3
 
-regenateor = (x*x for x in range(1,21) if x % 2 == 0)
-print(sum(regenateor))
+even_squares = (x*x for x in range(1,21) if x % 2 == 0)
+print(sum(even_squares))
