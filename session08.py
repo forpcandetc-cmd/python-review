@@ -1,13 +1,15 @@
-#Tamrin 1
+# Tamrin 1
+import requests
 
-import requests 
-response = requests.get("https://jsonplaceholder.typicode.com/users/3", timeout=10)
-print(response.raise_for_status())
-data = response.json()
-print(data["name"])
-print(data["email"])
-print(data["address"]["city"])
-
+try:
+    response = requests.get("https://jsonplaceholder.typicode.com/users/3", timeout=10)
+    response.raise_for_status()
+    data = response.json()
+    print(data["name"])
+    print(data["email"])
+    print(data["address"]["city"])
+except requests.RequestException as e:
+    print("Network error:", e)
 #Tamrin2
 
 
