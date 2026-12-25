@@ -11,8 +11,6 @@ try:
 except requests.RequestException as e:
     print("Network error:", e)
 #Tamrin2
-
-
 import time
 import asyncio
 import httpx

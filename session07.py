@@ -18,9 +18,7 @@ def calculate_sum():
 
 print(calculate_sum())
 
-
 # Tamrin 2
-
 from pathlib import Path
 
 path = Path("sample.txt")
@@ -33,10 +31,6 @@ def read_lines(path):
 for line in read_lines(path):
     print(line)
 
-
-
-
 # Tamrin 3
-
 even_squares = (x*x for x in range(1,21) if x % 2 == 0)
 print(sum(even_squares))
